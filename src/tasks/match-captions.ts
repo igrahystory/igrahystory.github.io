@@ -18,7 +18,7 @@ export function createMatchCaptions():TaskModule{return{mount(el,cfg,api){
       const img=document.createElement('img');img.src=`${import.meta.env.BASE_URL}assets/paintings/${painting.thumbnail}`;img.alt=painting.caption;button.append(img);
       button.addEventListener('click',()=>{if(selectedLabel>=0){assign(selectedLabel,index);selectedLabel=-1;}else{selected=index;render();}});button.addEventListener('dragstart',event=>event.dataTransfer?.setData('text/plain',String(index)));button.draggable=true;pictures.append(button);
     });labels.forEach((painting,labelIndex)=>{
-      const button=document.createElement('button');button.type='button';button.className='match-caption';button.textContent=`${painting.artist}. ${painting.title}. ${painting.year}`;if(assigned.has(labelIndex))button.classList.add('is-matched');
+      const button=document.createElement('button');button.type='button';button.className='match-caption';button.textContent=painting.caption;if(assigned.has(labelIndex))button.classList.add('is-matched');
       button.dataset.paintingId=painting.id;button.setAttribute('aria-pressed',String(selectedLabel===labelIndex));
       if(wrongPair?.label===labelIndex)button.classList.add('is-hint');
       button.addEventListener('click',()=>{if(selected>=0){assign(labelIndex,selected);selected=-1;}else{selectedLabel=labelIndex;render();}});
