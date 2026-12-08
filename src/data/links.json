@@ -116,17 +116,12 @@
   },
   {
     "paintingId": "p11",
-    "bookId": "karamzin-ix-short-episodes",
-    "chapterId": "karamzin-ix-short-episodes-001",
-    "paragraphId": "t-karamzin-ix-short-episodes-001-0007",
-    "quote": "в мирной обители Св. Кирилла Белозерского со временем будет примерным Иноком",
-    "confidence": "medium",
-    "reason": "Карамзин сообщает о надежде Иоанна удалиться в обитель Кирилла Белозерского и стать иноком; точная сцена благословения игуменом в источнике не описана.",
-    "headingText": "В мирной обители Св. Кирилла Белозерского",
-    "headingSource": "verbatim-phrase",
-    "headingRef": "t-karamzin-ix-short-episodes-001-0007",
-    "anchorQuote": "в мирной обители Св. Кирилла Белозерского",
-    "endParagraphId": "t-karamzin-ix-short-episodes-001-0007"
+    "bookId": null,
+    "chapterId": null,
+    "paragraphId": null,
+    "quote": "",
+    "confidence": "low",
+    "reason": "В предоставленных отрывках нет сцены просьбы Ивана о благословении игумена Кирилла; найденная цитата говорит только о надежде стать иноком в будущем."
   },
   {
     "bookId": null,
@@ -153,17 +148,12 @@
   },
   {
     "paintingId": "p14",
-    "bookId": "karamzin-ix-short-episodes",
-    "chapterId": "karamzin-ix-short-episodes-001",
-    "paragraphId": "t-karamzin-ix-short-episodes-001-0001",
-    "quote": "Начали забавлять Царя, сперва беседою приятною, шутками, а скоро и светлыми пирами",
-    "confidence": "medium",
-    "reason": "Карамзин прямо описывает начало придворных пиров и окружение Иоанна.",
-    "headingText": "Начали забавлять Царя, сперва беседою",
-    "headingSource": "verbatim-phrase",
-    "headingRef": "t-karamzin-ix-short-episodes-001-0001",
-    "anchorQuote": "Начали забавлять Царя, сперва беседою",
-    "endParagraphId": "t-karamzin-ix-short-episodes-001-0001"
+    "bookId": null,
+    "chapterId": null,
+    "paragraphId": null,
+    "quote": "",
+    "confidence": "low",
+    "reason": "В предоставленных отрывках source/textspic нет подходящего эпизода к сцене застолья; связь с Василием Шибановым удалена как ошибочная."
   },
   {
     "bookId": null,
@@ -507,17 +497,17 @@
   },
   {
     "paintingId": "p40",
-    "bookId": "karamzin-ix-short-episodes",
-    "chapterId": "karamzin-ix-short-episodes-001",
-    "paragraphId": "t-karamzin-ix-short-episodes-001-0004",
-    "quote": "выехал и сам Иоанн, окруженный тысячами кромешников",
-    "confidence": "medium",
-    "reason": "В описании царского выезда названы Малюта Скуратов и опричная дружина; связь средняя, поскольку источник не подтверждает точную композицию картины.",
-    "headingText": "Выехал и сам Иоанн, окруженный",
+    "bookId": "sp-15",
+    "chapterId": "sp-15-001",
+    "paragraphId": "t-sp-15-001-0002",
+    "quote": "Малюта низко поклонился царю",
+    "confidence": "high",
+    "reason": "В предоставленном отрывке Толстого прямо описано, как Малюта кланяется царю; этот эпизод соответствует изображённой встрече.",
+    "headingText": "Малюта низко поклонился царю",
     "headingSource": "verbatim-phrase",
-    "headingRef": "t-karamzin-ix-short-episodes-001-0004",
-    "anchorQuote": "выехал и сам Иоанн, окруженный",
-    "endParagraphId": "t-karamzin-ix-short-episodes-001-0004"
+    "headingRef": "t-sp-15-001-0002",
+    "anchorQuote": "Малюта низко поклонился царю",
+    "endParagraphId": "t-sp-15-001-0002"
   },
   {
     "bookId": null,

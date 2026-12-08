@@ -7,7 +7,7 @@ export function startScreenMarkup(): string {
       <p>В записной книжке корреспондента останутся встречи с полотнами, прочитанные страницы и добытые для редакции сведения.</p>
       <form class="name-form">
         <label for="player-name">Имя корреспондента</label>
-        <div class="name-row"><input id="player-name" name="name" maxlength="24" autocomplete="name" required /><button class="primary-button" type="submit">Войти в галерею</button></div>
+        <div class="name-row"><input id="player-name" name="name" maxlength="24" autocomplete="name" required /><button class="primary-button" type="submit">Войти в галерею</button></div><button class="secondary-button view-mode-start" type="button">Режим просмотра залов</button>
       </form>
       <p class="signature">Искренне преданный вам,<br /><span>Редактор</span></p>
       <span class="wax-seal" aria-hidden="true">ИЖ</span>

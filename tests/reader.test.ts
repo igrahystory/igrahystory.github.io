@@ -41,7 +41,7 @@ describe('страницы книги', () => {
 
   it('каждая связь high/medium картины содержит дословную цитату в опубликованной главе', () => {
     const paintingLinks = links.filter((link) => link.paintingId && ['high', 'medium'].includes(link.confidence));
-    expect(paintingLinks).toHaveLength(39);
+    expect(paintingLinks).toHaveLength(37);
     for (const link of paintingLinks) {
       expect(link.chapterId, `глава связи ${link.paintingId}`).toBeTruthy();
       const chapter = chapters[`../src/data/texts/${link.chapterId}.json`];
@@ -62,11 +62,20 @@ describe('страницы книги', () => {
       const book = textIndex.books.find((entry) => entry.id === bookId);
       expect(book?.sourceUrl).toMatch(/^https:\/\/ru\.wikisource\.org\//u);
     }
-    for (const paintingId of ['p05', 'p10', 'p13', 'p14', 'p22', 'p24', 'p30', 'p34', 'p38', 'p39', 'p40', 'p42', 'p44', 'p48']) {
+    for (const paintingId of ['p05', 'p10', 'p13', 'p22', 'p24', 'p30', 'p34', 'p38', 'p39', 'p42', 'p44', 'p48']) {
       const link = links.find((entry) => entry.paintingId === paintingId);
       expect(link?.confidence).toBe('medium');
       expect(link?.quote).toBeTruthy();
     }
+    const kirillLink = links.find((entry) => entry.paintingId === 'p11');
+    expect(kirillLink?.confidence).toBe('low');
+    expect(kirillLink?.paragraphId).toBeNull();
+    const banquetLink = links.find((entry) => entry.paintingId === 'p14');
+    expect(banquetLink?.confidence).toBe('low');
+    expect(banquetLink?.paragraphId).toBeNull();
+    const malyutaLink = links.find((entry) => entry.paintingId === 'p40');
+    expect(malyutaLink?.confidence).toBe('high');
+    expect(malyutaLink?.quote).toBe('Малюта низко поклонился царю');
   });
 
   it('показывает один заголовок для общей сцены и сохраняет миниатюру открытой картины', () => {
