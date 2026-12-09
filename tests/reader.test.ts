@@ -41,7 +41,7 @@ describe('страницы книги', () => {
 
   it('каждая связь high/medium картины содержит дословную цитату в опубликованной главе', () => {
     const paintingLinks = links.filter((link) => link.paintingId && ['high', 'medium'].includes(link.confidence));
-    expect(paintingLinks).toHaveLength(37);
+    expect(paintingLinks).toHaveLength(43);
     for (const link of paintingLinks) {
       expect(link.chapterId, `глава связи ${link.paintingId}`).toBeTruthy();
       const chapter = chapters[`../src/data/texts/${link.chapterId}.json`];
@@ -69,10 +69,12 @@ describe('страницы книги', () => {
     }
     const kirillLink = links.find((entry) => entry.paintingId === 'p11');
     expect(kirillLink?.confidence).toBe('low');
-    expect(kirillLink?.paragraphId).toBeNull();
+    expect(kirillLink?.paragraphId).toBeTruthy();
+    expect(kirillLink?.reason).toMatch(/не подтверждена/u);
     const banquetLink = links.find((entry) => entry.paintingId === 'p14');
     expect(banquetLink?.confidence).toBe('low');
-    expect(banquetLink?.paragraphId).toBeNull();
+    expect(banquetLink?.paragraphId).toBeTruthy();
+    expect(banquetLink?.reason).toMatch(/конкретным пиром|конкретный пир/u);
     const malyutaLink = links.find((entry) => entry.paintingId === 'p40');
     expect(malyutaLink?.confidence).toBe('high');
     expect(malyutaLink?.quote).toBe('Малюта низко поклонился царю');

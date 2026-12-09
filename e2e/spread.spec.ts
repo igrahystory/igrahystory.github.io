@@ -5,6 +5,8 @@ test.use({ deviceScaleFactor: 2 });
 const save = JSON.stringify({ player: { name: 'Корреспондент' }, unlockedHalls: ['h01'], solvedTasks: {}, totalScore: 0, visitedPaintings: [], readParagraphs: [] });
 
 test('разворот показывает источники, листается, загружается лениво и возвращает управление', async ({ page }) => {
+  const links = JSON.parse(readFileSync(new URL('../src/data/links.json', import.meta.url), 'utf8')) as { paintingId?: string; confidence: string; chapterId: string | null; paragraphId: string | null; quote: string; headingText?: string; headingSource?: string; headingRef?: string; anchorQuote?: string }[];
+  const paintings = JSON.parse(readFileSync(new URL('../src/data/paintings.json', import.meta.url), 'utf8')) as { id: string; title: string; artist: string; artistShort: string }[];
   await page.addInitScript((value) => localStorage.setItem('closed-exhibition-1898:save-v1', value), save);
   await page.goto('/?dev=1#hall/h01');
   await page.waitForFunction(() => Boolean(window.__WORLD_TEST__));
@@ -12,14 +14,14 @@ test('разворот показывает источники, листаетс
   const initialResources = await page.evaluate(() => performance.getEntriesByType('resource').map((item) => item.name));
   expect(initialResources.some((name) => name.includes('k-istorii-kartiny-repina-001'))).toBe(false);
 
+  const contextualLink = links.find((link) => link.paintingId === 'p01')!;
   await page.evaluate(() => window.__WORLD_TEST__!.interact('painting', 'p01'));
-  await expect(page.locator('.postcard')).toHaveAttribute('aria-label', 'Вклеенная открытка без текста');
-  await page.screenshot({ path: 'tools/shots/spread/postcard.png' });
-  await page.locator('.spread-dialog .icon-button').click();
+  const contextualDialog = page.locator('.spread-dialog').last();
+  await expect(contextualDialog.locator('.reader-page')).toContainText(contextualLink.quote);
+  await expect(contextualDialog.locator('.scene-heading')).toHaveCount(0);
+  await contextualDialog.evaluate((element) => (element as HTMLDialogElement).close());
   await expect(page.locator('.spread-dialog')).toHaveCount(0);
 
-  const links = JSON.parse(readFileSync(new URL('../src/data/links.json', import.meta.url), 'utf8')) as { paintingId?: string; confidence: string; chapterId: string | null; paragraphId: string | null; quote: string; headingText?: string; headingSource?: string; headingRef?: string; anchorQuote?: string }[];
-  const paintings = JSON.parse(readFileSync(new URL('../src/data/paintings.json', import.meta.url), 'utf8')) as { id: string; title: string; artist: string; artistShort: string }[];
   const candidates = links.filter((link) => link.paintingId && ['high', 'medium'].includes(link.confidence) && link.chapterId && link.paragraphId && link.quote);
   expect(candidates.length).toBeGreaterThan(0);
   mkdirSync('tools/shots/scene-heading', { recursive: true });

@@ -1,29 +1,34 @@
 [
   {
     "paintingId": "p01",
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-001",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-001-0025",
+    "quote": "Царевич Иоанн ждал родителя в обители Св. Иосифа",
     "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден."
+    "reason": "Исторический контекст о царевиче Иоанне и его встрече с отцом; источник не подтверждает именно прогулку, показанную на картине."
   },
   {
     "paintingId": "p02",
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден."
+    "bookId": "lermontov-kupets-kalashnikov-vyrezka",
+    "chapterId": "lermontov-kupets-kalashnikov-vyrezka-003",
+    "paragraphId": "t-lermontov-kupets-kalashnikov-vyrezka-003-0111",
+    "quote": "Повелел он схватить удалова купца",
+    "confidence": "medium",
+    "reason": "Поэма Лермонтова прямо описывает поединок на Москве-реке и решение царя после боя; картина связывает возвращение Грозного с тем же эпизодом.",
+    "headingText": "Повелел он схватить удалова купца",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-lermontov-kupets-kalashnikov-vyrezka-003-0111",
+    "anchorQuote": "Повелел он схватить удалова купца",
+    "endParagraphId": "t-lermontov-kupets-kalashnikov-vyrezka-003-0111"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-001",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-001-0006",
+    "quote": "Иоанн родился с пылкими страстями, с воображением сильным, с умом еще более острым",
     "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
+    "reason": "Историческая характеристика Ивана IV, полезная как контекст к портрету; это не описание конкретного портретного сеанса.",
     "paintingId": "p03"
   },
   {
@@ -55,13 +60,18 @@
     "endParagraphId": "t-karamzin-viii-short-episodes-001-0001"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
-    "paintingId": "p06"
+    "bookId": "karamzin-otryvki-pro-groznogo-5",
+    "chapterId": "karamzin-otryvki-pro-groznogo-5-001",
+    "paragraphId": "t-karamzin-otryvki-pro-groznogo-5-001-0008",
+    "quote": "прислал к Филиппу отсеченную голову его племянника Ивана Борисовича и велел сказать",
+    "confidence": "medium",
+    "reason": "Карамзин описывает отправленную митрополиту Филиппу голову его племянника из рода Колычевых; исторический источник не называет изображённого посланника Фёдором Басмановым.",
+    "paintingId": "p06",
+    "headingText": "Филипп встал, взял голову",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-karamzin-otryvki-pro-groznogo-5-001-0008",
+    "anchorQuote": "Филипп встал, взял голову",
+    "endParagraphId": "t-karamzin-otryvki-pro-groznogo-5-001-0008"
   },
   {
     "bookId": "sp-12",
@@ -92,12 +102,12 @@
     "endParagraphId": "t-karamzin-otryvki-pro-groznogo-6-001-0011"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-007",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-007-0017",
+    "quote": "Иоанн громко звал к себе убитого сына, видел его в воображении, говорил с ним ласково",
     "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
+    "reason": "Карамзин сообщает о видении убитого сына царём перед смертью; призрачные тени на картине — художественный образ, буквальное явление теней источник не подтверждает.",
     "paintingId": "p09"
   },
   {
@@ -116,20 +126,20 @@
   },
   {
     "paintingId": "p11",
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-001",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-001-0014",
+    "quote": "в мирной обители Св. Кирилла Белозерского со временем будет примерным Иноком",
     "confidence": "low",
-    "reason": "В предоставленных отрывках нет сцены просьбы Ивана о благословении игумена Кирилла; найденная цитата говорит только о надежде стать иноком в будущем."
+    "reason": "Карамзин упоминает желание Ивана IV со временем стать иноком в обители Кирилла Белозерского; просьба о благословении именно в изображённой сцене историческим источником не подтверждена."
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-007",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-007-0020",
+    "quote": "Так Иоанн имел разум превосходный, не чуждый образования и сведений",
     "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
+    "reason": "Историческая оценка характера и образования Ивана IV; источник не описывает конкретную картину-портрет.",
     "paintingId": "p12"
   },
   {
@@ -148,20 +158,20 @@
   },
   {
     "paintingId": "p14",
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-007",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-007-0033",
+    "quote": "обеды, за коими в течение пяти, шести часов пресыщалось 600 или 700 гостей",
     "confidence": "low",
-    "reason": "В предоставленных отрывках source/textspic нет подходящего эпизода к сцене застолья; связь с Василием Шибановым удалена как ошибочная."
+    "reason": "Карамзин описывает пышные многочасовые царские обеды как придворный контекст; отождествить этот рассказ с конкретным пиром на картине нельзя."
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
+    "bookId": "karamzin-istoriya-tom-ix",
+    "chapterId": "karamzin-istoriya-tom-ix-007",
+    "paragraphId": "t-karamzin-istoriya-tom-ix-007-0015",
+    "quote": "Крепкий сложением, Иоанн надеялся на долголетие",
     "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
+    "reason": "Карамзин характеризует физическое состояние Ивана IV; это исторический контекст к портрету, а не описание конкретного изображения.",
     "paintingId": "p15"
   },
   {
@@ -305,13 +315,18 @@
     "anchorQuote": "надел на Федорова царскую одежду и"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
-    "paintingId": "p26"
+    "bookId": "vasilisa-melenteva-3",
+    "chapterId": "vasilisa-melenteva-3-002",
+    "paragraphId": "t-vasilisa-melenteva-3-002-0015",
+    "quote": "Иль хочешь ты, чтоб свет переменился:",
+    "confidence": "medium",
+    "reason": "В пятом действии драмы Островского Василиса и царь разговаривают наедине; сцена прямо соотносится с персонажами картины.",
+    "paintingId": "p26",
+    "headingText": "Иль хочешь ты, чтоб свет переменился",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-vasilisa-melenteva-3-002-0015",
+    "anchorQuote": "Иль хочешь ты, чтоб свет переменился:",
+    "endParagraphId": "t-vasilisa-melenteva-3-002-0015"
   },
   {
     "bookId": "sp-17",
@@ -510,13 +525,18 @@
     "endParagraphId": "t-sp-15-001-0002"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
-    "paintingId": "p41"
+    "bookId": "vasilisa-melenteva-3",
+    "chapterId": "vasilisa-melenteva-3-002",
+    "paragraphId": "t-vasilisa-melenteva-3-002-0043",
+    "quote": "Ты самому царю забавой служишь.",
+    "confidence": "medium",
+    "reason": "Реплика Ивана IV входит в сцену его разговора с Василисой в драме Островского; она подтверждает источник сюжета картины, но не позу персонажей.",
+    "paintingId": "p41",
+    "headingText": "Ты самому царю забавой служишь",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-vasilisa-melenteva-3-002-0043",
+    "anchorQuote": "Ты самому царю забавой служишь.",
+    "endParagraphId": "t-vasilisa-melenteva-3-002-0043"
   },
   {
     "bookId": "karamzin-ix-short-episodes",
@@ -590,12 +610,17 @@
   },
   {
     "paintingId": "p47",
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден."
+    "bookId": "knyaz-serebryanyi3",
+    "chapterId": "knyaz-serebryanyi3-002",
+    "paragraphId": "t-knyaz-serebryanyi3-002-0007",
+    "quote": "Тогда сокольничий подал царю богатую рукавицу, всю испещренную золотыми притчами",
+    "confidence": "medium",
+    "reason": "В главе описаны соколиная охота Ивана IV и поднесение царю рукавицы перед выходом кречета; мотив совпадает с названием картины.",
+    "headingText": "Тогда сокольничий подал царю богатую",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-knyaz-serebryanyi3-002-0007",
+    "anchorQuote": "Тогда сокольничий подал царю богатую",
+    "endParagraphId": "t-knyaz-serebryanyi3-002-0007"
   },
   {
     "bookId": "karamzin-ix-short-episodes",
@@ -626,13 +651,18 @@
     "anchorQuote": "пришел к отцу и требовал, чтобы"
   },
   {
-    "bookId": null,
-    "chapterId": null,
-    "paragraphId": null,
-    "quote": "",
-    "confidence": "low",
-    "reason": "В source/textspic подходящий эпизод не найден.",
-    "paintingId": "p50"
+    "bookId": "knyaz-serebryanyi1",
+    "chapterId": "knyaz-serebryanyi1-002",
+    "paragraphId": "t-knyaz-serebryanyi1-002-0001",
+    "quote": "Морозов знал князя еще ребенком",
+    "confidence": "medium",
+    "reason": "Роман Толстого открывает главу встречей и знакомством Серебряного с боярином Морозовым; это прямой литературный источник сюжета картины.",
+    "paintingId": "p50",
+    "headingText": "Морозов знал князя еще ребенком",
+    "headingSource": "verbatim-phrase",
+    "headingRef": "t-knyaz-serebryanyi1-002-0001",
+    "anchorQuote": "Морозов знал князя еще ребенком",
+    "endParagraphId": "t-knyaz-serebryanyi1-002-0001"
   },
   {
     "bookId": "karamzin-otryvki-pro-groznogo-5",

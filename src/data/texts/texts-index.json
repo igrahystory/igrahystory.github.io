@@ -140,14 +140,15 @@
         {
           "id": "vasilisa-melenteva-3-002",
           "title": "ДЕЙСТВИЕ ПЯТОЕ — ЯВЛЕНИЕ ЧЕТВЕРТОЕ",
-          "neededInGame": false
+          "neededInGame": true
         },
         {
           "id": "vasilisa-melenteva-3-003",
           "title": "ЯВЛЕНИЕ ПЯТОЕ",
           "neededInGame": false
         }
-      ]
+      ],
+      "sourceUrl": "https://ru.wikisource.org/wiki/Василиса_Мелентьева_(Островский)"
     },
     {
       "id": "k-istorii-kartiny-repina",
@@ -213,7 +214,8 @@
           "title": "Текст",
           "neededInGame": true
         }
-      ]
+      ],
+      "sourceUrl": "https://ru.wikisource.org/wiki/История_государства_Российского_(Карамзин)/Том_IX"
     },
     {
       "id": "karamzin-otryvki-pro-groznogo-6",
@@ -284,7 +286,8 @@
           "title": "Глава 6. Приём",
           "neededInGame": true
         }
-      ]
+      ],
+      "sourceUrl": "https://ru.wikisource.org/wiki/Князь_Серебряный_(А._К._Толстой)"
     },
     {
       "id": "knyaz-serebryanyi2",
@@ -316,7 +319,8 @@
           "title": "Глава 20. Весёлые люди",
           "neededInGame": true
         }
-      ]
+      ],
+      "sourceUrl": "https://ru.wikisource.org/wiki/Князь_Серебряный_(А._К._Толстой)"
     },
     {
       "id": "knyaz-serebryanyi4",
@@ -637,9 +641,10 @@
         {
           "id": "lermontov-kupets-kalashnikov-vyrezka-003",
           "title": "III",
-          "neededInGame": false
+          "neededInGame": true
         }
-      ]
+      ],
+      "sourceUrl": "https://ru.wikisource.org/wiki/Песня_про_царя_Ивана_Васильевича,_молодого_опричника_и_удалого_купца_Калашникова_(Лермонтов)"
     },
     {
       "id": "oprichnik-libretto-chaikovskii",
@@ -1145,6 +1150,23 @@
         {
           "id": "karamzin-ix-short-episodes-001",
           "title": "Опричнина, двор и посольство Ермака",
+          "neededInGame": true
+        }
+      ]
+    },
+    {
+      "id": "karamzin-istoriya-tom-ix",
+      "title": "Н. М. Карамзин. История государства Российского, том IX",
+      "sourceUrl": "https://ru.wikisource.org/wiki/История_государства_Российского_(Карамзин)/Том_IX",
+      "chapters": [
+        {
+          "id": "karamzin-istoriya-tom-ix-001",
+          "title": "Глава I. Продолжение царствования Иоанна Грозного. Годы 1560—1564",
+          "neededInGame": true
+        },
+        {
+          "id": "karamzin-istoriya-tom-ix-007",
+          "title": "Глава VII. Продолжение царствования Иоанна Грозного. Годы 1582—1584",
           "neededInGame": true
         }
       ]

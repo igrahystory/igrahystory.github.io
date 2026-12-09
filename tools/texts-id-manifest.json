@@ -13947,6 +13947,86 @@
           ]
         }
       ]
+    },
+    {
+      "id": "karamzin-istoriya-tom-ix",
+      "chapters": [
+        {
+          "id": "karamzin-istoriya-tom-ix-001",
+          "paragraphIds": [
+            "t-karamzin-istoriya-tom-ix-001-0001",
+            "t-karamzin-istoriya-tom-ix-001-0002",
+            "t-karamzin-istoriya-tom-ix-001-0003",
+            "t-karamzin-istoriya-tom-ix-001-0004",
+            "t-karamzin-istoriya-tom-ix-001-0005",
+            "t-karamzin-istoriya-tom-ix-001-0006",
+            "t-karamzin-istoriya-tom-ix-001-0007",
+            "t-karamzin-istoriya-tom-ix-001-0008",
+            "t-karamzin-istoriya-tom-ix-001-0009",
+            "t-karamzin-istoriya-tom-ix-001-0010",
+            "t-karamzin-istoriya-tom-ix-001-0011",
+            "t-karamzin-istoriya-tom-ix-001-0012",
+            "t-karamzin-istoriya-tom-ix-001-0013",
+            "t-karamzin-istoriya-tom-ix-001-0014",
+            "t-karamzin-istoriya-tom-ix-001-0015",
+            "t-karamzin-istoriya-tom-ix-001-0016",
+            "t-karamzin-istoriya-tom-ix-001-0017",
+            "t-karamzin-istoriya-tom-ix-001-0018",
+            "t-karamzin-istoriya-tom-ix-001-0019",
+            "t-karamzin-istoriya-tom-ix-001-0020",
+            "t-karamzin-istoriya-tom-ix-001-0021",
+            "t-karamzin-istoriya-tom-ix-001-0022",
+            "t-karamzin-istoriya-tom-ix-001-0023",
+            "t-karamzin-istoriya-tom-ix-001-0024",
+            "t-karamzin-istoriya-tom-ix-001-0025",
+            "t-karamzin-istoriya-tom-ix-001-0026",
+            "t-karamzin-istoriya-tom-ix-001-0027",
+            "t-karamzin-istoriya-tom-ix-001-0028",
+            "t-karamzin-istoriya-tom-ix-001-0029",
+            "t-karamzin-istoriya-tom-ix-001-0030",
+            "t-karamzin-istoriya-tom-ix-001-0031"
+          ]
+        },
+        {
+          "id": "karamzin-istoriya-tom-ix-007",
+          "paragraphIds": [
+            "t-karamzin-istoriya-tom-ix-007-0001",
+            "t-karamzin-istoriya-tom-ix-007-0002",
+            "t-karamzin-istoriya-tom-ix-007-0003",
+            "t-karamzin-istoriya-tom-ix-007-0004",
+            "t-karamzin-istoriya-tom-ix-007-0005",
+            "t-karamzin-istoriya-tom-ix-007-0006",
+            "t-karamzin-istoriya-tom-ix-007-0007",
+            "t-karamzin-istoriya-tom-ix-007-0008",
+            "t-karamzin-istoriya-tom-ix-007-0009",
+            "t-karamzin-istoriya-tom-ix-007-0010",
+            "t-karamzin-istoriya-tom-ix-007-0011",
+            "t-karamzin-istoriya-tom-ix-007-0012",
+            "t-karamzin-istoriya-tom-ix-007-0013",
+            "t-karamzin-istoriya-tom-ix-007-0014",
+            "t-karamzin-istoriya-tom-ix-007-0015",
+            "t-karamzin-istoriya-tom-ix-007-0016",
+            "t-karamzin-istoriya-tom-ix-007-0017",
+            "t-karamzin-istoriya-tom-ix-007-0018",
+            "t-karamzin-istoriya-tom-ix-007-0019",
+            "t-karamzin-istoriya-tom-ix-007-0020",
+            "t-karamzin-istoriya-tom-ix-007-0021",
+            "t-karamzin-istoriya-tom-ix-007-0022",
+            "t-karamzin-istoriya-tom-ix-007-0023",
+            "t-karamzin-istoriya-tom-ix-007-0024",
+            "t-karamzin-istoriya-tom-ix-007-0025",
+            "t-karamzin-istoriya-tom-ix-007-0026",
+            "t-karamzin-istoriya-tom-ix-007-0027",
+            "t-karamzin-istoriya-tom-ix-007-0028",
+            "t-karamzin-istoriya-tom-ix-007-0029",
+            "t-karamzin-istoriya-tom-ix-007-0030",
+            "t-karamzin-istoriya-tom-ix-007-0031",
+            "t-karamzin-istoriya-tom-ix-007-0032",
+            "t-karamzin-istoriya-tom-ix-007-0033",
+            "t-karamzin-istoriya-tom-ix-007-0034"
+          ]
+        }
+      ]
     }
   ]
 }
