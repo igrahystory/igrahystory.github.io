@@ -1,6 +1,6 @@
 import type { LeaderboardResult } from '../engine/leaderboard';
 
-export function renderLeaderboard(container: HTMLElement, result: LeaderboardResult): void {
+export function renderLeaderboard(container: HTMLElement, result: LeaderboardResult, allRecords = false): void {
   container.replaceChildren();
   const source = document.createElement('p');
   source.className = 'leaderboard-source';
@@ -18,7 +18,7 @@ export function renderLeaderboard(container: HTMLElement, result: LeaderboardRes
   }
   head.append(header);
   const body = document.createElement('tbody');
-  result.records.slice(0, 20).forEach((record, index) => {
+  (allRecords ? result.records : result.records.slice(0, 20)).forEach((record, index) => {
     const row = document.createElement('tr');
     const date = record.date ?? record.createdAt;
     const values = [String(index + 1), record.name, String(record.score), date ? formatDate(date) : '—'];

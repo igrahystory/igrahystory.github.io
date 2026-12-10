@@ -89,7 +89,6 @@ if ($method === 'POST') {
         'date' => gmdate(DATE_ATOM),
     ];
     usort($records, static fn(array $a, array $b): int => ($b['score'] ?? 0) <=> ($a['score'] ?? 0));
-    $records = array_slice($records, 0, 20);
     // Bound rate-limit metadata to recent senders so the JSON file cannot grow without limit.
     if (count($rates) > 1000) $rates = array_slice($rates, -500, null, true);
     rewind($handle);
@@ -100,4 +99,6 @@ if ($method === 'POST') {
 
 flock($handle, LOCK_UN);
 fclose($handle);
-echo json_encode(['records' => array_slice($records, 0, 20)], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+usort($records, static fn(array $a, array $b): int => ($b['score'] ?? 0) <=> ($a['score'] ?? 0));
+$allRecords = $method === 'GET' && ($_GET['all'] ?? '') === '1';
+echo json_encode(['records' => $allRecords ? $records : array_slice($records, 0, 20)], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);

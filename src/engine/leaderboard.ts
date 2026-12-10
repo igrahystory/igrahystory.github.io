@@ -18,9 +18,9 @@ export interface LeaderboardResult {
 const STORAGE_KEY = 'closed-gallery-leaderboard-v1';
 const API_PATH = 'api/leaderboard.php';
 
-function validRecords(value: unknown): LeaderboardRecord[] {
+function validRecords(value: unknown, limit?: number): LeaderboardRecord[] {
   if (!Array.isArray(value)) return [];
-  return value
+  const records = value
     .filter((item): item is LeaderboardRecord => Boolean(
       item && typeof item === 'object'
       && typeof (item as LeaderboardRecord).name === 'string'
@@ -32,8 +32,8 @@ function validRecords(value: unknown): LeaderboardRecord[] {
       ...(typeof date === 'string' ? { date } : typeof createdAt === 'string' ? { date: createdAt } : {}),
       ...(typeof createdAt === 'string' ? { createdAt } : {}),
     }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 20);
+    .sort((a, b) => b.score - a.score);
+  return limit === undefined ? records : records.slice(0, limit);
 }
 
 function browserStorage(): StoragePort | null {
@@ -75,6 +75,20 @@ export function createLeaderboard(options: {
     async list(): Promise<LeaderboardResult> {
       try {
         const response = await fetcher(endpoint, { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error(`Leaderboard returned ${response.status}`);
+        const payload: unknown = await response.json();
+        if (!payload || typeof payload !== 'object' || !('records' in payload)) {
+          throw new Error('Leaderboard response has no records field');
+        }
+        return { records: validRecords(payload.records, 20), source: 'remote' };
+      } catch {
+        return { records: validRecords(readLocal(), 20), source: 'local' };
+      }
+    },
+
+    async listAll(): Promise<LeaderboardResult> {
+      try {
+        const response = await fetcher(`${endpoint}?all=1`, { headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error(`Leaderboard returned ${response.status}`);
         const payload: unknown = await response.json();
         if (!payload || typeof payload !== 'object' || !('records' in payload)) {
