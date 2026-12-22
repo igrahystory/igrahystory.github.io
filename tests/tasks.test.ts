@@ -12,9 +12,10 @@ describe('модули заданий',()=>{
     api.attempt(false);api.attempt(false);expect(await api.useHint(1)).toBe('записка');api.attempt(true);api.solve();
     expect(store.state.solvedTasks.memo.points).toBe(55);
   });
-  it('не расходует буквы на случайные пробелы',()=>{
+  it('не расходует буквы на случайные пробелы и не режет ввод без лимита',()=>{
     expect(cleanFillWord('хо ро вод',7)).toBe('хоровод');
     expect(cleanFillWord('  окружил ',7)).toBe('окружил');
+    expect(cleanFillWord('  оченьдлинноеслово ')).toBe('оченьдлинноеслово');
   });
   it('сохраняет открытые слова и списывает по пять очков за каждое один раз',()=>{
     const store=new GameStore();const api=taskApi('fill-words-repnin','fill-words-repnin',store,async()=>null);

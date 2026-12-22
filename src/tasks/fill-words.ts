@@ -6,17 +6,18 @@ type Paragraph = { id: string; text: string };
 type Blank = { index: number; answer: string };
 type Attempt = { attempt: (ok: boolean) => void };
 
-// Limit the cleaned value, rather than the raw keystrokes: spaces must not consume a letter.
-export function cleanFillWord(value: string, length: number): string {
-  return Array.from(value.replace(/\s/gu, '')).slice(0, length).join('');
+// Limit the cleaned value when maxLength is given, rather than the raw keystrokes: spaces must not consume a letter.
+export function cleanFillWord(value: string, length?: number): string {
+  const chars = Array.from(value.replace(/\s/gu, ''));
+  return (length === undefined ? chars : chars.slice(0, length)).join('');
 }
 
-function bindWordInput(input: HTMLInputElement, answer: string, task: Attempt, api: Pick<TaskApi, 'attempt'>, selector: string): () => void {
+function bindWordInput(input: HTMLInputElement, answer: string, task: Attempt, api: Pick<TaskApi, 'attempt'>, selector: string, maxLength?: number): () => void {
   input.autocomplete = 'off';
   input.addEventListener('input', () => {
     const position = input.selectionStart ?? input.value.length;
-    const before = cleanFillWord(input.value.slice(0, position), answer.length);
-    const cleaned = cleanFillWord(input.value, answer.length);
+    const before = cleanFillWord(input.value.slice(0, position), maxLength);
+    const cleaned = cleanFillWord(input.value, maxLength);
     if (input.value !== cleaned) {
       input.value = cleaned;
       input.setSelectionRange(before.length, before.length);
@@ -64,7 +65,7 @@ export function createFillWords(): TaskModule {
           const label = document.createElement('label'); label.className = 'fill-name-field'; label.textContent = `Фигура ${index + 1}`;
           const input = document.createElement('input'); input.style.setProperty('--letter-count', String(name.length));
           input.setAttribute('aria-label', `Имя фигуры ${index + 1}, ${name.length} букв`); input.placeholder = '—';
-          bindWordInput(input, name, task, api, '.fill-name-field input'); label.append(input); fields.append(label);
+          bindWordInput(input, name, task, api, '.fill-name-field input', name.length); label.append(input); fields.append(label);
         });
         frame.body.append(fields); return;
       }
@@ -86,7 +87,7 @@ export function createFillWords(): TaskModule {
             if (!added && normalizeWord(part) === normalizeWord(answer)) {
               added = true;
               const input = document.createElement('input'); input.className = 'fill-word'; input.size = answer.length;
-              input.setAttribute('aria-label', `Пропуск ${index + 1}, ${answer.length} букв`);
+              input.setAttribute('aria-label', `Пропуск ${index + 1}`);
               const reveal = bindWordInput(input, answer, task, api, '.fill-word');
               const button = document.createElement('button'); button.type = 'button'; button.className = 'word-hint-button';
               const wordId = String(index);
