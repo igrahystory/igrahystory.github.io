@@ -306,3 +306,6 @@ dialog::backdrop { background:#080607e8;backdrop-filter:none; }
 .view-mode-start{width:100%;margin-top:.65rem}
 
 .teacher-dialog{width:min(980px,96vw);max-height:92vh}.teacher-panel-body{max-height:76vh;overflow:auto}.teacher-panel-note,.teacher-local-note{margin:.25rem 0 1rem;color:#f0dfbe}.teacher-board{overflow:auto;max-height:60vh}.teacher-dialog .leaderboard-table{min-width:560px}.teacher-refresh{display:block;margin:1rem auto 0}
+.word-hint-note{color:#f5e4c4;margin:.7rem 0;}
+.word-hint-button{display:inline-block;vertical-align:super;margin:0 .25rem 0 0;padding:.1rem .3rem;border:1px solid #896534;border-radius:3px;background:#fff8e8;color:#543a19;font:inherit;font-size:.75em;line-height:1.2;cursor:pointer;}
+.word-hint-button:hover,.word-hint-button:focus-visible{outline:2px solid #806027;outline-offset:1px;}

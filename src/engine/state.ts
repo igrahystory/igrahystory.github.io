@@ -6,6 +6,7 @@ export interface SolvedTaskState {
   points: number;
   attempts: number;
   hintsUsed: number;
+  wordHints?: string[];
 }
 
 export interface GameState {
@@ -113,6 +114,14 @@ export class GameStore {
       return { ...state, solvedTasks: { ...state.solvedTasks, [taskId]: { ...task, hintsUsed: used } } };
     });
     return used;
+  }
+
+  revealWord(taskId: string, wordId: string): void {
+    this.change((state) => {
+      const task = state.solvedTasks[taskId] ?? { points: 0, attempts: 0, hintsUsed: 0 };
+      const wordHints = [...new Set([...(task.wordHints ?? []), wordId])];
+      return { ...state, solvedTasks: { ...state.solvedTasks, [taskId]: { ...task, wordHints } } };
+    });
   }
 
   solve(taskId: string, points: number): void {

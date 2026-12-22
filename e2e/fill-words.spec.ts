@@ -8,3 +8,15 @@ test('восемь пропусков Репнина принимают слов
   for(const [index,name] of ['Сильвестр','Анастасия','Адашев'].entries()){const field=page.locator('.fill-name-field input').nth(index);await field.fill(name);await field.press('Enter');await expect(field).toBeDisabled();}
   await expect(page.locator('.task-result-seal')).toContainText('Печать редакции поставлена');
 });
+
+test('пробелы не занимают место, записка открывает выбранное слово', async ({page}) => {
+  await page.goto('/dev.html?dev=1&task=fill-words-repnin');
+  const first=page.locator('.fill-word').first();
+  await first.pressSequentially('хо ро вод');
+  await expect(first).toHaveValue('хоровод');
+  await first.press('Enter'); await expect(first).toBeDisabled();
+  const hint=page.locator('.word-hint-button').first();
+  await expect(hint).toHaveText('−5'); await hint.click();
+  const second=page.locator('.fill-word').nth(1);
+  await expect(second).toHaveValue('окружил'); await expect(second).toBeDisabled();
+});
