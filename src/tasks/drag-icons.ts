@@ -23,11 +23,14 @@ export function createDragIcons(): TaskModule {
         intro.className = 'icon-task-intro';
         intro.textContent = type === 'drag-crown'
           ? 'Корона должна лечь на царский венец в сцене у трона.'
-          : 'На подлиннике внизу справа оставлено место для фигурки; копия такого места не имеет.';
+          : 'Два полотна кажутся одинаковыми, но одно из них — подлинник, а другое — повторение.';
         root.append(intro);
-        if (type === 'drag-crown') {
+        const poemText = type === 'drag-crown'
+          ? String(cfg.poem ?? '')
+          : 'На первый взгляд — одна картина, на деле — разные они.\nРазличья подлинной и копии ты, приглядевшись, уясни.\nФигурку эту золотую поставь в то место, сокол мой,\nЧто пусто на одной картине, но кем-то занято в другой.';
+        if (poemText) {
           const poem = document.createElement('blockquote');
-          poem.textContent = String(cfg.poem ?? '');
+          poem.textContent = poemText;
           root.append(poem);
         }
 

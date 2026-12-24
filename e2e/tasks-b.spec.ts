@@ -4,7 +4,6 @@ import { mkdir, readFile } from 'node:fs/promises';
 const ids=['crossword-names','crossword-authors','split-names','drag-crown','drag-figure','combo-lock'];
 test('шесть заданий из новой серии доступны в пробной полосе',async({page})=>{
  await mkdir('tools/shots/tasks-b',{recursive:true});
- const paintings=JSON.parse(await readFile('src/data/paintings.json','utf8')) as {id:string;caption:string;artistShort:string}[];
  const names=JSON.parse(await readFile('src/data/crossword-names.json','utf8')) as {entries:{answer:string;row:number;col:number;direction:'across'|'down'}[]};
  for(const id of ids){
   await page.goto(`/dev.html?dev=1&task=${id}`);
@@ -15,15 +14,21 @@ test('шесть заданий из новой серии доступны в �
   await expect(dialog.locator('.task-frame-head h2')).not.toBeEmpty();
   if(id.startsWith('crossword-')){
    await expect(dialog.locator('.crossword-cell').first()).toBeVisible();
-   const data=JSON.parse(await readFile(`src/data/${id}.json`,'utf8')) as {width:number;height:number;entries:{answer:string;paintingId:string}[]};
+   const data=JSON.parse(await readFile(`src/data/${id}.json`,'utf8')) as {width:number;height:number;entries:{answer:string;paintingId:string;row:number;col:number;direction:'across'|'down';revealed?:boolean}[]};
    await expect(dialog.locator('.crossword-clue')).toHaveCount(data.entries.length);
-   for(const [index,entry] of data.entries.entries()){
-    const painting=paintings.find(item=>item.id===entry.paintingId)!;
-    const caption=dialog.locator('.crossword-clue').nth(index).locator('.crossword-painting-title');
-    await expect(caption).toHaveAttribute('title',painting.caption);
-    const visibleCaption=(await caption.textContent()??'').toLocaleLowerCase('ru').replaceAll('ё','е');
-    if(id==='crossword-names')expect(visibleCaption).toContain(entry.answer.toLocaleLowerCase('ru').replaceAll('ё','е'));
-    else expect(visibleCaption).toContain(entry.answer.toLocaleLowerCase('ru'));
+   const gridNumbers=await dialog.locator('.crossword-start-number').allTextContents();
+   const clueNumbers=[...new Set(await dialog.locator('.crossword-clue').evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.entryNumber??'')))];
+   expect(clueNumbers.sort()).toEqual([...new Set(gridNumbers)].sort());
+   for(const clue of await dialog.locator('.crossword-clue').all()){
+    const labelText=await clue.locator('.crossword-clue-label').textContent()??'';
+    expect(labelText).toMatch(/№ \d+ по (горизонтали|вертикали)/);
+    const captionText=(await clue.locator('.crossword-painting-title').textContent()??'').toLocaleLowerCase('ru').replaceAll('ё','е');
+    const num=Number(await clue.getAttribute('data-entry-number'));
+    const dir=await clue.getAttribute('data-direction');
+    const uniqueStarts=[...new Set(data.entries.map(e=>`${e.row},${e.col}`))].map(k=>k.split(',').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+    const [r,c]=uniqueStarts[num-1];
+    const match=data.entries.find(e=>e.row===r&&e.col===c&&e.direction===dir)!;
+    expect(captionText).not.toContain(match.answer.toLocaleLowerCase('ru').replaceAll('ё','е'));
    }
    const trackFits=await dialog.locator('.crossword-layout').evaluate(layout=>{const board=layout.querySelector('.crossword-board')!.getBoundingClientRect();const firstTrack=parseFloat(getComputedStyle(layout).gridTemplateColumns);return board.width<=firstTrack+1;});
    expect(trackFits).toBe(true);
@@ -52,7 +57,7 @@ test('шесть заданий из новой серии доступны в �
   }
   await page.screenshot({path:`tools/shots/tasks-b/${id}.png`});
   if(id==='crossword-names'){
-   for(const entry of names.entries.slice(1)){
+   for(const entry of names.entries){
     for(let offset=0;offset<entry.answer.length;offset++){
      const row=entry.row+(entry.direction==='down'?offset:0),col=entry.col+(entry.direction==='across'?offset:0);
      const cell=dialog.locator(`[aria-label="Буква, строка ${row+1}, столбец ${col+1}"]`);

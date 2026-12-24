@@ -145,6 +145,8 @@
     "descriptionText": null,
     "links": [
       "t-karamzin-otryvki-pro-groznogo-1-001-0005",
+      "t-karamzin-istoriya-tom-viii-005-0076",
+      "t-karamzin-istoriya-tom-viii-005-0077",
       "t-karamzin-istoriya-tom-viii-005-0013"
     ],
     "names": [
@@ -159,7 +161,7 @@
       },
       {
         "name": "Анастасия",
-        "paragraphId": "t-karamzin-otryvki-pro-groznogo-1-001-0005"
+        "paragraphId": "t-karamzin-istoriya-tom-viii-005-0076"
       },
       {
         "name": "Адашев",
@@ -168,7 +170,8 @@
     ],
     "sourceParagraphIds": [
       "t-karamzin-otryvki-pro-groznogo-1-001-0005",
-      "t-karamzin-otryvki-pro-groznogo-1-001-0005",
+      "t-karamzin-istoriya-tom-viii-005-0076",
+      "t-karamzin-istoriya-tom-viii-005-0077",
       "t-karamzin-istoriya-tom-viii-005-0013"
     ]
   },
@@ -247,6 +250,24 @@
       "boris.mp3",
       "oprichnik.mp3",
       "kalashnikov.mp3"
+    ],
+    "sourceParagraphIds": [
+      "t-pushkin-boris-godunov-004-0008",
+      "t-pushkin-boris-godunov-007-0006",
+      "t-pushkin-boris-godunov-007-0013",
+      "t-lazhechnikov-oprichnik-031-0001",
+      "t-lazhechnikov-oprichnik-031-0002",
+      "t-lazhechnikov-oprichnik-031-0018",
+      "t-lazhechnikov-oprichnik-031-0019",
+      "t-lazhechnikov-oprichnik-031-0020",
+      "t-lazhechnikov-oprichnik-031-0022",
+      "t-lazhechnikov-oprichnik-031-0023",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0092",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0094",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0095",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0101",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0102",
+      "t-lermontov-kupets-kalashnikov-vyrezka-002-0105"
     ]
   },
   {
@@ -275,9 +296,12 @@
       ]
     ],
     "coverImages": [
-      "cover-rubinstein.jpg",
+      "s16_1.webp",
+      "s16_3.webp",
+      "s16_2.webp",
       "cover-lermontov.jpg",
-      "cover-pushkin.jpg"
+      "cover-pushkin.jpg",
+      "cover-lazhechnikov.svg"
     ]
   },
   {
